@@ -7,7 +7,7 @@
 <title>Pour Rokaya</title>
 <meta name="claude:search" content="A 3D love card: a heart of particles beats around a glowing button, and a tap makes it burst while the camera dives toward a realistic bouquet of pink, white and peach tulips with baby's breath and a polaroid photo tucked inside. The bouquet spins under the finger, sparkles orbit and petals fall, then a sweet message appears. WebGL scene made with Three.js and a bloom glow, built for phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f8e9df;--pink:#ff9cb8}
 *{box-sizing:border-box;min-width:0}
@@ -23,7 +23,7 @@ body{color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow:
 #intro.gone{opacity:0;transform:scale(1.15);pointer-events:none}
 #intro .top{position:absolute;top:calc(9vh + env(safe-area-inset-top));left:0;right:0}
 #intro .top span{display:block;font-size:15px;color:rgba(248,233,223,.65)}
-#intro h1{margin:2px 0 0;font:700 clamp(58px,15vw,100px)/1 Caveat,cursive;color:var(--pink);text-shadow:0 0 22px rgba(255,130,170,.75),0 0 60px rgba(255,110,160,.4)}
+#intro h1{margin:2px 0 0;font:400 clamp(62px,16vw,108px)/1.1 'Great Vibes',cursive;color:var(--pink);text-shadow:0 0 22px rgba(255,130,170,.75),0 0 60px rgba(255,110,160,.4)}
 #open{position:relative;width:132px;height:132px;border-radius:50%;border:1px solid rgba(255,190,210,.7);background:radial-gradient(circle at 50% 40%,rgba(255,170,200,.55),rgba(255,90,140,.25) 55%,rgba(255,60,120,.08));color:#fff;font:700 46px/1 system-ui;cursor:pointer;box-shadow:0 0 40px rgba(255,110,160,.6),inset 0 0 30px rgba(255,200,220,.35);animation:beat 1.3s ease-in-out infinite;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);touch-action:manipulation}
 #open::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(255,160,190,.5);animation:ring 2.6s ease-out infinite}
 #open:focus-visible{outline:2px solid #fff;outline-offset:6px}
@@ -32,12 +32,12 @@ body{color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow:
 @keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 #msg{position:fixed;left:0;right:0;bottom:0;padding:0 20px calc(16px + env(safe-area-inset-bottom));text-align:center;opacity:0;transform:translateY(16px);transition:opacity 1.8s ease,transform 1.8s ease;pointer-events:none;background:linear-gradient(transparent,rgba(5,2,8,.75) 45%)}
 #msg.show{opacity:1;transform:none}
-#msg h2{margin:0;font:700 clamp(46px,12vw,70px)/1 Caveat,cursive;color:var(--pink);text-shadow:0 0 18px rgba(255,140,175,.75),0 0 44px rgba(255,120,160,.35)}
+#msg h2{margin:0;font:400 clamp(50px,13vw,76px)/1.1 'Great Vibes',cursive;color:var(--pink);text-shadow:0 0 18px rgba(255,140,175,.75),0 0 44px rgba(255,120,160,.35)}
 #msg p{margin:6px auto 4px;max-width:34ch;font-size:17px;color:#f6dccf}
 #msg small{display:block;font-size:12px;color:rgba(246,220,207,.55);margin-bottom:8px}
 #again{pointer-events:auto;font:500 15px system-ui,sans-serif;color:#f6dccf;background:rgba(255,255,255,.06);border:1px solid rgba(255,156,184,.45);border-radius:99px;min-height:44px;padding:0 24px;cursor:pointer;touch-action:manipulation}
 #again:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-#msg .sig{margin:0 0 8px;font:600 22px/1.1 Caveat,cursive;color:#ffc2d2;text-shadow:0 0 12px rgba(255,120,160,.5)}
+#msg .sig{margin:0 0 8px;font:400 25px/1.2 'Great Vibes',cursive;color:#ffc2d2;text-shadow:0 0 12px rgba(255,120,160,.5)}
 #view{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,2,8,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s ease;padding:24px}
 #view.show{opacity:1;pointer-events:auto}
 #view img{width:min(86vw,420px);height:auto;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 50px rgba(255,120,160,.25);transform:rotate(-2deg) scale(.92);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
@@ -300,13 +300,13 @@ function drawPolaroid() {
     g.fillText('♥', 300, 300);
   }
   g.fillStyle = 'rgba(0,0,0,.06)'; g.fillRect(x, y + h, w, 2);
-  g.fillStyle = '#c2456f'; g.font = '700 78px Caveat, cursive'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#c2456f'; g.font = '400 84px "Great Vibes", cursive'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(NAME + ' ♥', 300, 648);
   ptex.needsUpdate = true;
   document.getElementById('big').src = pc.toDataURL('image/jpeg', .9);
 }
 drawPolaroid();
-if (document.fonts) document.fonts.ready.then(drawPolaroid);
+if (document.fonts) { document.fonts.load('84px "Great Vibes"').then(drawPolaroid, () => {}); document.fonts.ready.then(drawPolaroid); }
 { const im = new Image(); im.onload = () => { photoImg = im; drawPolaroid(); }; im.src = PHOTO; }
 const pol = new T.Group();
 const polFront = new T.Mesh(new T.PlaneGeometry(1.05, 1.278), new T.MeshStandardMaterial({ map: ptex, roughness: .75, emissive: 0xffffff, emissiveMap: ptex, emissiveIntensity: .05 }));
